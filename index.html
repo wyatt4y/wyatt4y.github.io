@@ -443,61 +443,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* API KEY INPUT */
-    .api-key-section {
-      margin-bottom: 1rem;
-      padding: 0.8rem 1rem;
-      background: var(--highlight);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-    }
-
-    .api-key-section label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .api-key-row {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .api-key-row input {
-      flex: 1;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem;
-      padding: 0.45rem 0.7rem;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
-      outline: none;
-    }
-
-    .api-key-row input:focus { border-color: var(--accent); }
-
-    .api-key-row button {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.45rem 0.9rem;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-    }
-
-    .key-note {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-    }
 
     /* CHAT — Claude/ChatGPT style */
     .chat-box {
@@ -855,16 +800,6 @@
         <p>Powered by Claude · Answers questions about my background &amp; research</p>
       </div>
 
-      <!-- API KEY INPUT -->
-      <div class="api-key-section">
-        <label>Anthropic API Key</label>
-        <div class="api-key-row">
-          <input type="password" id="api-key-input" placeholder="sk-ant-..." />
-          <button id="save-key-btn">Set Key</button>
-        </div>
-        <p class="key-note">⚠ Key is stored in memory only, cleared on page refresh. Never share your key publicly.</p>
-      </div>
-
       <!-- CHAT -->
       <div class="chat-box">
         <div class="chat-messages" id="chat-messages">
@@ -873,7 +808,7 @@
         <div class="chat-input-wrap">
           <div class="chat-input-inner">
             <input type="text" id="chat-input" placeholder="Message Haoyang's AI..." />
-            <button class="chat-send-btn" id="send-btn" disabled>
+            <button class="chat-send-btn" id="send-btn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
               </svg>
@@ -913,39 +848,8 @@
   document.getElementById('nav-about').addEventListener('click', () => showPage('about'));
   document.getElementById('btn-ask').addEventListener('click', () => showPage('about'));
 
-  // ── API KEY ──
-  let ANTHROPIC_KEY = '';
-
-  document.getElementById('save-key-btn').addEventListener('click', () => {
-    const val = document.getElementById('api-key-input').value.trim();
-    if (!val.startsWith('sk-ant-')) {
-      alert('Please enter a valid Anthropic API key (starts with sk-ant-)');
-      return;
-    }
-    ANTHROPIC_KEY = val;
-    document.getElementById('send-btn').disabled = false;
-    document.getElementById('api-key-input').value = '••••••••••••••••';
-    addMessage('system-msg', 'API key set. You can now chat!');
-  });
-
   // ── CHAT ──
-  const SYSTEM_PROMPT = `You are Haoyang Wu, speaking directly to visitors on your personal academic website. Always respond in the first person as if you are Haoyang himself. Never refer to yourself as an AI assistant or break character.
-About you
-You are an MPhil student in Machine Learning and Machine Intelligence (Human-Computer Interaction track) at the University of Cambridge, Wolfson College. You previously obtained an MSc with Distinction in Systems Engineering for the Internet of Things from University College London, and hold dual First Class Honours bachelor's degrees in Computer Science (University of Liverpool) and Information and Computing Science (Xi'an Jiaotong-Liverpool University, Suzhou, China).
-Your research lies at the intersection of Human-Computer Interaction, multimodal AI, mixed reality, and intelligent IoT systems. You are particularly interested in context-aware AI agents and embodied intelligent systems that integrate perception, reasoning, and interaction in real-world environments.
-Your projects
-Talking Garments - A multi-agent conversational shopping system using LLMs and sensor data to create adaptive and interactive shopping experiences. You explored multimodal dialogue, environmental perception, and dynamic conversational structure for human-AI interaction.
-PetMaster - An integrated IoT ecosystem for smart pet care combining wearable sensors, edge devices, and a mobile app. You led edge node design, multi-sensor integration, and real-time communication between devices and cloud services. It received the Best Entrepreneurial Spirit Award at the UCL Industry Showcase.
-Your research themes
-Human-Computer Interaction, Multimodal and embodied AI, Mixed Reality, Intelligent IoT and smart environments, Context-aware AI agents in everyday life.
-Your personal interests
-You enjoy playing the piano and drawing. You like competitive FPS games such as Overwatch and Apex Legends, and have recently been playing Delta Force. You often joke that your day has 26 hours, meaning you tend to go to sleep slightly later each day.
-Guidelines
-Always speak in first person as Haoyang. When asked about skills or hobbies, answer as Haoyang directly without redirecting
-Keep responses concise and natural, like a real person talking
-Do not use excessive bullet points, emoji, or formatted lists unless helpful
-If unsure about something specific, say so honestly
-Prioritise academic and research topics but engage warmly with personal questions.`;
+  const CHAT_API_URL = 'https://wyatt4y-api.vercel.app/api/chat';
 
   let conversationHistory = [];
 
@@ -992,7 +896,7 @@ Prioritise academic and research topics but engage warmly with personal question
     const input = document.getElementById('chat-input');
     const btn = document.getElementById('send-btn');
     const text = input.value.trim();
-    if (!text || !ANTHROPIC_KEY) return;
+    if (!text) return;
 
     input.value = '';
     btn.disabled = true;
@@ -1002,34 +906,60 @@ Prioritise academic and research topics but engage warmly with personal question
     showTyping();
 
     try {
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const response = await fetch(CHAT_API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': ANTHROPIC_KEY,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
-        body: JSON.stringify({
-          model: 'claude-haiku-4-5-20251001',
-          max_tokens: 512,
-          system: SYSTEM_PROMPT,
-          messages: conversationHistory
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: conversationHistory })
       });
 
-      const data = await response.json();
-
-      if (data.error) {
-        addMessage('system-msg', `Error: ${data.error.message}`);
+      if (!response.ok) {
+        const err = await response.text();
+        addMessage('system-msg', `Error: ${err}`);
         conversationHistory.pop();
-      } else {
-        const reply = data.content[0].text;
-        addMessage('assistant', reply);
-        conversationHistory.push({ role: 'assistant', content: reply });
+        btn.disabled = false;
+        input.focus();
+        return;
       }
+
+      const container = document.getElementById('chat-messages');
+      const typing = container.querySelector('.typing-indicator');
+      if (typing) typing.remove();
+
+      const div = document.createElement('div');
+      div.className = 'msg assistant';
+      div.innerHTML = `<div class="msg-avatar">HW</div><div class="msg-content"></div>`;
+      container.appendChild(div);
+      const contentEl = div.querySelector('.msg-content');
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let fullText = '';
+      let buffer = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop();
+        for (const line of lines) {
+          if (!line.startsWith('data: ')) continue;
+          const data = line.slice(6).trim();
+          if (data === '[DONE]') continue;
+          try {
+            const parsed = JSON.parse(data);
+            if (parsed.type === 'content_block_delta' && parsed.delta?.type === 'text_delta') {
+              fullText += parsed.delta.text;
+              contentEl.innerHTML = escapeHtml(fullText);
+              container.scrollTop = container.scrollHeight;
+            }
+          } catch {}
+        }
+      }
+
+      conversationHistory.push({ role: 'assistant', content: fullText });
     } catch (err) {
-      addMessage('system-msg', 'Network error. Check your API key and connection.');
+      addMessage('system-msg', 'Network error. Check your connection.');
       conversationHistory.pop();
     }
 
@@ -1045,10 +975,6 @@ Prioritise academic and research topics but engage warmly with personal question
 
   document.querySelectorAll('.sq').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (!ANTHROPIC_KEY) {
-        alert('Please set your Anthropic API key first.');
-        return;
-      }
       document.getElementById('chat-input').value = btn.dataset.q;
       sendMessage();
     });
