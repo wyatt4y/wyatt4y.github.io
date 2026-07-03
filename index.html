@@ -505,6 +505,34 @@
       color: var(--fg);
     }
 
+    /* Markdown inside assistant messages */
+    .msg-content a { color: var(--accent); text-decoration: underline; }
+    .msg-content strong { font-weight: 600; }
+    .msg-content em { font-style: italic; }
+    .msg-content code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85em;
+    }
+    .msg-content :not(pre) > code {
+      background: var(--highlight);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    .msg-content pre {
+      background: var(--highlight);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      overflow-x: auto;
+      margin: 0.5rem 0;
+    }
+    .msg-content pre code {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    .msg-content ul { margin: 0.3rem 0 0.3rem 1.2rem; }
+
     .msg.user {
       background: transparent;
     }
@@ -629,6 +657,7 @@
 
     .chat-send-btn:hover { opacity: 0.85; }
     .chat-send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .chat-send-btn.stopping { background: var(--muted); }
     .chat-send-btn svg { display: block; }
 
     .suggested-questions {
@@ -852,9 +881,46 @@
   const CHAT_API_URL = 'https://wyatt4y-api.vercel.app/api/chat';
 
   let conversationHistory = [];
+  let currentController = null;
+  let isStreaming = false;
 
   function escapeHtml(str) {
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  }
+
+  // Minimal, escape-first Markdown renderer. Everything is HTML-escaped before
+  // any tags are introduced, so model output can never inject markup.
+  function renderMarkdown(src) {
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const blocks = [];
+    // Pull fenced code blocks out first so their content is left untouched.
+    let text = src.replace(/```[^\n]*\n?([\s\S]*?)```/g, (_, code) => {
+      blocks.push('<pre><code>' + esc(code.replace(/\n$/,'')) + '</code></pre>');
+      return ' B' + (blocks.length - 1) + ' ';
+    });
+    text = esc(text);
+    text = text.replace(/`([^`\n]+)`/g, (_, c) => '<code>' + c + '</code>');
+    text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    text = text.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>'
+    );
+    text = text.replace(/\n/g, '<br>');
+    text = text.replace(/ B(\d+) /g, (_, i) => blocks[+i]);
+    return text;
+  }
+
+  const SEND_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
+  const STOP_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="white"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+
+  function setStreaming(on) {
+    isStreaming = on;
+    const btn = document.getElementById('send-btn');
+    btn.classList.toggle('stopping', on);
+    btn.innerHTML = on ? STOP_ICON : SEND_ICON;
+    btn.disabled = false;
+    btn.title = on ? 'Stop' : 'Send';
   }
 
   function addMessage(role, text) {
@@ -893,48 +959,55 @@
   }
 
   async function sendMessage() {
+    if (isStreaming) return;
     const input = document.getElementById('chat-input');
-    const btn = document.getElementById('send-btn');
     const text = input.value.trim();
     if (!text) return;
 
     input.value = '';
-    btn.disabled = true;
-
     addMessage('user', text);
     conversationHistory.push({ role: 'user', content: text });
     showTyping();
+    setStreaming(true);
+
+    const container = document.getElementById('chat-messages');
+    currentController = new AbortController();
+    let aborted = false;
+    let contentEl = null;
+    let fullText = '';
 
     try {
       const response = await fetch(CHAT_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: conversationHistory })
+        body: JSON.stringify({ messages: conversationHistory }),
+        signal: currentController.signal,
       });
 
       if (!response.ok) {
-        const err = await response.text();
-        addMessage('system-msg', `Error: ${err}`);
+        let msg = `Error ${response.status}`;
+        try {
+          const body = await response.json();
+          if (body && body.error) msg = body.error;
+        } catch {}
+        container.querySelector('.typing-indicator')?.remove();
+        addMessage('system-msg', msg);
         conversationHistory.pop();
-        btn.disabled = false;
-        input.focus();
         return;
       }
 
-      const container = document.getElementById('chat-messages');
-      const typing = container.querySelector('.typing-indicator');
-      if (typing) typing.remove();
+      container.querySelector('.typing-indicator')?.remove();
 
       const div = document.createElement('div');
       div.className = 'msg assistant';
       div.innerHTML = `<div class="msg-avatar">HW</div><div class="msg-content"></div>`;
       container.appendChild(div);
-      const contentEl = div.querySelector('.msg-content');
+      contentEl = div.querySelector('.msg-content');
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let fullText = '';
       let buffer = '';
+      let streamError = null;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -952,25 +1025,59 @@
               fullText += parsed.delta.text;
               contentEl.innerHTML = escapeHtml(fullText);
               container.scrollTop = container.scrollHeight;
+            } else if (parsed.type === 'error') {
+              streamError = parsed.error?.message || 'Stream error';
             }
           } catch {}
         }
       }
 
+      if (streamError && !fullText) {
+        contentEl.parentElement.remove();
+        addMessage('system-msg', streamError);
+        conversationHistory.pop();
+        return;
+      }
+
+      contentEl.innerHTML = renderMarkdown(fullText);
       conversationHistory.push({ role: 'assistant', content: fullText });
     } catch (err) {
-      addMessage('system-msg', 'Network error. Check your connection.');
-      conversationHistory.pop();
+      if (err.name === 'AbortError') {
+        aborted = true;
+        if (fullText) {
+          contentEl.innerHTML = renderMarkdown(fullText);
+          conversationHistory.push({ role: 'assistant', content: fullText });
+        } else {
+          contentEl?.parentElement.remove();
+          conversationHistory.pop();
+        }
+      } else {
+        container.querySelector('.typing-indicator')?.remove();
+        addMessage('system-msg', 'Network error. Check your connection.');
+        conversationHistory.pop();
+      }
+    } finally {
+      currentController = null;
+      setStreaming(false);
+      if (!aborted) document.getElementById('chat-input').focus();
     }
-
-    btn.disabled = false;
-    input.focus();
   }
 
-  document.getElementById('send-btn').addEventListener('click', sendMessage);
+  function onSendClick() {
+    if (isStreaming) {
+      currentController?.abort();
+    } else {
+      sendMessage();
+    }
+  }
+
+  document.getElementById('send-btn').addEventListener('click', onSendClick);
 
   document.getElementById('chat-input').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.shiftKey) sendMessage();
+    if (e.key === 'Enter' && !e.shiftKey && !isStreaming) {
+      e.preventDefault();
+      sendMessage();
+    }
   });
 
   document.querySelectorAll('.sq').forEach(btn => {
