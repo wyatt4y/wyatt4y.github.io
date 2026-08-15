@@ -882,8 +882,12 @@
           conversationHistory.pop();
         }
       } else {
+        // Distinguish "the server answered with an error" (handled above) from "the request
+        // never arrived". The second is what visitors on restrictive networks hit, and the
+        // useful thing to tell them is which host failed and that email always works.
         container.querySelector('.typing-indicator')?.remove();
-        addMessage('system-msg', 'Network error. Check your connection.');
+        const host = new URL(CHAT_API_URL).host;
+        addMessage('system-msg', `Could not reach ${host}. Some networks block it. Email hw719@cam.ac.uk instead.`);
         conversationHistory.pop();
       }
     } finally {
