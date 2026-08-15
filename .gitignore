@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# This working copy's remote is the PUBLIC GitHub Pages repo (wyatt4y.github.io).
+# Everything the bot knows about you lives in this same tree, so the default here is
+# to publish nothing except the page itself. See "Privacy" in README.md.
+#
+# A .gitignore is a guard, not a lock: `git add -f` walks straight past it. The
+# pre-commit hook installed by `npm run guard:install` is the part that actually
+# refuses. Run it once per clone.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# The persona. Never publish: this is every memory, opinion and speech sample.
+prompt/
+
+# Backend. Contains the built system prompt, so it is exactly as sensitive as prompt/.
+worker/
+
+# The authoring tool, plus its local state and file backups.
+studio/
+
+# Build tooling for the prompt.
+scripts/
+package.json
+package-lock.json
+node_modules/
+
+# Private notes and the local prompt harness (has held API keys before).
+README.md
+chattest.html
+.claude/
+
+# What DOES get published, listed explicitly so it is obvious what the public repo is:
+!index.html
+!assets/
+!CNAME
