@@ -883,11 +883,16 @@
         }
       } else {
         // Distinguish "the server answered with an error" (handled above) from "the request
-        // never arrived". The second is what visitors on restrictive networks hit, and the
-        // useful thing to tell them is which host failed and that email always works.
+        // never arrived". The second is what visitors on restrictive networks hit: the page
+        // itself is served from GitHub Pages and loads fine, while the chat backend is on
+        // Cloudflare, which is not reliably reachable from mainland China. Those visitors
+        // are disproportionately Chinese-speaking, so say it in Chinese for them.
         container.querySelector('.typing-indicator')?.remove();
         const host = new URL(CHAT_API_URL).host;
-        addMessage('system-msg', `Could not reach ${host}. Some networks block it. Email hw719@cam.ac.uk instead.`);
+        const zh = (navigator.language || '').toLowerCase().startsWith('zh');
+        addMessage('system-msg', zh
+          ? `无法连接 ${host}，部分网络无法访问该服务。可以直接发邮件到 hw719@cam.ac.uk。`
+          : `Could not reach ${host}. Some networks block it. Email hw719@cam.ac.uk instead.`);
         conversationHistory.pop();
       }
     } finally {
