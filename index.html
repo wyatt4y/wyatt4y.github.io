@@ -36,6 +36,10 @@
       font-size: 17px;
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      /* iOS enlarges text in landscape unless told not to, which breaks the layout at
+         exactly the moment there is least room for it. */
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     a { color: var(--link); text-decoration: none; }
@@ -71,7 +75,17 @@
     }
     .topbar-name:hover { text-decoration: none; }
 
-    .topbar nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+    .topbar nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      /* Scroll sideways rather than wrapping: a wrapped nav doubles the height of a sticky
+         header, which is the scarcest space on a phone. */
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .topbar nav::-webkit-scrollbar { display: none; }
 
     .topbar nav a {
       font-family: var(--sans);
@@ -79,6 +93,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--muted);
+      white-space: nowrap;
     }
     .topbar nav a:hover { color: var(--link); text-decoration: none; }
 
@@ -151,6 +166,12 @@
       color: var(--muted);
       display: flex;
       align-items: center;
+      justify-content: center;
+      /* The glyph is 19px; the touch target should not be. Padding here rather than a
+         bigger icon keeps the visual weight but makes it hittable with a thumb. */
+      min-width: 40px;
+      min-height: 40px;
+      margin: -0.5rem 0;
       transition: color 0.15s;
     }
     .contact-icons a:hover { color: var(--link); text-decoration: none; }
@@ -266,7 +287,10 @@
     .chat-box {
       display: flex;
       flex-direction: column;
-      height: clamp(400px, 58vh, 620px);
+      /* dvh tracks the visible viewport as the address bar shows and hides; vh does not,
+         so on a phone a vh-sized box is cut off by the browser UI. */
+      height: clamp(360px, 58vh, 620px);
+      height: clamp(360px, 58dvh, 620px);
       border: 1px solid var(--rule);
       border-radius: 4px;
       overflow: hidden;
@@ -310,7 +334,7 @@
       margin-top: 0.16rem;
     }
 
-    .msg-content { flex: 1; }
+    .msg-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .msg-content a { text-decoration: underline; }
     .msg-content strong { font-weight: 600; }
     .msg-content em { font-style: italic; }
@@ -447,19 +471,50 @@
 
     @media (max-width: 640px) {
       body { font-size: 16px; }
-      main { padding: 2rem 1.25rem 0; }
+      main { padding: 1.75rem 1.25rem 0; }
       .topbar-inner, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-      h1 { font-size: 1.8rem; }
-      h1 .sc { font-size: 1.25rem; }
-      .intro { grid-template-columns: 1fr; gap: 1.5rem; }
-      .portrait-col { max-width: 190px; }
-      .contact-icons { justify-content: flex-start; }
+      .topbar-inner { padding-top: 0.55rem; padding-bottom: 0.55rem; gap: 1rem; }
+      .topbar nav { gap: 1rem; }
+
+      section { margin-bottom: 2.5rem; }
+      h1 { font-size: 1.75rem; }
+      h1 .sc { font-size: 1.2rem; margin-left: 0.4rem; }
+
+      .intro { grid-template-columns: 1fr; gap: 1.25rem; }
+      .portrait-col { max-width: 170px; margin-top: 0; }
+      .contact-icons { justify-content: flex-start; gap: 0.5rem; }
+
       ul.interests { columns: 1; }
+
+      /* Date, then title: on one column the label reads better above its content than
+         floating above it with grid-gap pretending to be a column. */
       .entry, .pub { grid-template-columns: 1fr; gap: 0.15rem; }
       .entry-date { padding-top: 0; }
-      .entry-meta { grid-template-columns: 4.75rem 1fr; }
+      .entry-meta { grid-template-columns: 4.5rem 1fr; column-gap: 0.6rem; }
       .pub-tag { justify-self: start; margin: 0 0 0.3rem 0; }
-      .topbar nav { gap: 0.9rem; }
+
+      /* Reclaim the horizontal padding inside the chat: at 375px the avatar plus 1.5rem of
+         padding on each side leaves very little room for the text itself. */
+      .msg, .typing-indicator, .msg.system-msg { padding-left: 0.9rem; padding-right: 0.9rem; }
+      .msg { gap: 0.65rem; }
+      .chat-input-wrap { padding: 0.7rem 0.7rem; }
+
+      /* iOS Safari zooms the whole page when a focused input is under 16px, and never zooms
+         back out. This one rule is the difference between a usable chat and a broken one. */
+      .chat-input-inner input { font-size: 16px; }
+
+      /* Bigger send button: 30px is a fiddly thumb target. */
+      .chat-send-btn { width: 36px; height: 36px; }
+
+      .sq { padding: 0.45rem 0.8rem; }
+    }
+
+    /* Very narrow phones: the name is repeated in the H1 immediately below, so drop it from
+       the bar and give the whole width to the navigation. */
+    @media (max-width: 420px) {
+      .topbar-name { display: none; }
+      .topbar nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
+      .topbar nav a { font-size: 0.72rem; letter-spacing: 0.02em; }
     }
   </style>
 </head>
@@ -684,7 +739,6 @@
 <script>
   // ── CHAT ──
   // Cloudflare Worker (see worker/README.md). No idle-pause, nothing to resume.
-  // Switch to https://chat.haoyangwu.com once that route is live, then redeploy the page.
   const CHAT_API_URL = 'https://chat.haoyangwu.com';
 
   // Mirrors the server-side cap so the UI can stop before the request is rejected.
