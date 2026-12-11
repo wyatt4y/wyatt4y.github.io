@@ -1,0 +1,119 @@
+.portrait-story {
+  position: relative;
+
+}
+.portrait-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  --about-opacity: 0;
+  --corner-opacity: 1;
+  --fx-opacity: 1;
+  --color-drain: 0;
+
+}
+.about-stop { height: 100svh; pointer-events: none; }
+
+.portrait-stage .hero-note, .portrait-stage .down { opacity: var(--corner-opacity); }
+.travelling-photo {
+  position: absolute;
+  left: 50%;
+  bottom: var(--photo-bottom, 0px);
+  width:var(--frame-width,160svh);
+  aspect-ratio:var(--frame-ratio,16 / 9);
+  transform: translateX(-50%);
+  overflow:clip;
+  transform-origin: center;
+  margin: 0;
+  pointer-events: none;
+}
+.travelling-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #213e60;
+  opacity: var(--matte-opacity,0);
+}
+.portrait-plane {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: var(--plane-top,0px);
+  transform: translateX(-50%);
+  width: var(--plane-width,100%);
+  aspect-ratio: 1096 / 1003;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+.portrait-plane:disabled { cursor: default; pointer-events: none; }
+.portrait-plane img,.portrait-effects { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; user-select: none; }
+.portrait-blue { opacity:var(--color-drain); }
+.portrait-effects { opacity: var(--fx-opacity); }
+.wire-permanent { opacity: .30; }
+.wire-glint {
+  filter: saturate(1.55) brightness(1.4);
+  --glint:linear-gradient(to bottom,transparent 42%,#000 50%,transparent 58%);
+  mask-image:var(--glint); -webkit-mask-image:var(--glint);
+  mask-size:100% 200%; -webkit-mask-size:100% 200%;
+  mask-repeat:no-repeat; -webkit-mask-repeat:no-repeat;
+  animation:wire-glint 3.4s ease-in-out infinite;
+}
+@keyframes wire-glint {
+  0%,12% {mask-position:0 100%; -webkit-mask-position:0 100%;opacity:0}
+  32%,57% {opacity:.85}
+  84%,100% {mask-position:0 0%; -webkit-mask-position:0 0%;opacity:0}
+}
+.portrait-plane .reveal,.visor-auto {opacity:0}
+.portrait-plane .reveal {clip-path:url(#visor-liquid)}
+.portrait-plane.open .reveal {opacity:1}
+.visor-auto {clip-path:url(#visor-sweep)}
+.portrait-plane.open .visor-auto {visibility:hidden}
+.portrait-stage .hero-note,.portrait-stage .down { z-index:3; }
+.research-marquees {
+  position:absolute; top:var(--keyword-y,45%); width:100%; transform:translateY(-50%);
+  opacity:var(--about-opacity); overflow:hidden;
+}
+.keyword-row { width:100%; overflow:hidden; }
+.keyword-track, .keyword-set { display:flex; align-items:baseline; width:max-content; }
+.keyword-track { animation: keywords-left 100s linear infinite; }
+.keyword-set {
+  gap:.44em; padding-right:.44em; white-space:nowrap; line-height:1.1;
+  font:500 clamp(42px,6.7vw,116px)/1.08 var(--display); letter-spacing:-.055em; color:var(--blue);
+}
+.keyword-row:nth-child(2) .keyword-track { animation:keywords-right 108s linear infinite; }
+.keyword-row:nth-child(2) .keyword-set { font-family:var(--sans); color:var(--surface); font-weight:650; }
+
+@keyframes keywords-left { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes keywords-right { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+.story-caption {
+  position:absolute; left:50%; bottom:clamp(25px,7.5svh,100px);
+  width:min(90vw,670px); transform:translateX(-50%); text-align:center;
+  color:var(--surface); opacity:var(--caption-opacity,0); display:grid; justify-items:center; gap:12px;
+}
+.story-caption h2 { font:550 clamp(30px,3.5vw,62px)/1.07 var(--display); letter-spacing:-.055em; }
+.story-caption p { font-size:clamp(16px,1.55vw,24px); max-width:39ch; line-height:1.25; }
+.story-caption a { text-decoration:underline; text-underline-offset:.15em; }
+.portrait-story[data-view="home"] .keyword-track,
+.portrait-story[data-view="about"] .wire-glint,
+.portrait-story.offscreen .keyword-track,
+.portrait-story.offscreen .wire-glint { animation-play-state:paused; }
+@media(max-width:700px){
+  .portrait-stage .hero-note { bottom:auto; top:93px; }
+  .story-caption { bottom:12svh; }
+}
+@media(max-height:530px){
+  .story-caption { bottom:2.8svh; gap:3px; }
+  .story-caption h2 {font-size:23px}
+  .story-caption p {font-size:14px;max-width:65ch}
+}
+@media(prefers-reduced-motion:reduce){
+  .wire-glint,.visor-auto { display:none!important; }
+  .keyword-track { animation:none!important; }
+}

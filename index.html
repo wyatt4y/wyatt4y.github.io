@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Haoyang Wu</title>
-  <meta name="description" content="Haoyang Wu (吴昊阳) — MPhil in Machine Learning and Machine Intelligence, University of Cambridge. Research in HCI, AI and XR.">
+  <meta name="description" content="Haoyang Wu (吴昊阳), Research Assistant at the University of Hong Kong’s Situated Reality Lab. Research in HCI, AI and XR." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;family=Noto+Sans+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -62,7 +62,8 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 1.5rem;
+      --nav-gap: 1.4rem;
+      gap: var(--nav-gap);
     }
 
     .topbar-name {
@@ -76,7 +77,7 @@
     .topbar nav {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: var(--nav-gap);
       /* Scroll sideways rather than wrapping: a wrapped nav doubles the height of a sticky
          header, which is the scarcest space on a phone. */
       overflow-x: auto;
@@ -95,14 +96,6 @@
     }
     .topbar nav a:hover { color: var(--link); text-decoration: none; }
 
-    .topbar nav a.cta {
-      background: var(--link);
-      color: #fff;
-      border-radius: 4px;
-      padding: 0.26rem 0.72rem;
-      transition: opacity 0.15s;
-    }
-    .topbar nav a.cta:hover { color: #fff; opacity: 0.85; }
 
     /* ── LAYOUT ── */
     main {
@@ -471,8 +464,7 @@
       body { font-size: 16px; }
       main { padding: 1.75rem 1.25rem 0; }
       .topbar-inner, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .topbar-inner { padding-top: 0.55rem; padding-bottom: 0.55rem; gap: 1rem; }
-      .topbar nav { gap: 1rem; }
+      .topbar-inner { padding-top: 0.55rem; padding-bottom: 0.55rem; --nav-gap: 1rem; }
 
       section { margin-bottom: 2.5rem; }
       h1 { font-size: 1.75rem; }
@@ -511,10 +503,11 @@
        the bar and give the whole width to the navigation. */
     @media (max-width: 420px) {
       .topbar-name { display: none; }
-      .topbar nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
+      .topbar-inner { --nav-gap: .5rem; }
       .topbar nav a { font-size: 0.72rem; letter-spacing: 0.02em; }
     }
   </style>
+  <link rel="stylesheet" href="./motion/academic-switch.css">
 </head>
 <body>
 
@@ -526,8 +519,11 @@
       <a href="#publications">Publications</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
-      <a class="cta" href="#ask">Ask</a>
     </nav>
+    <div class="topbar-actions">
+      <a href="#ask">ASK</a>
+      <a class="motion-link" href="./motion/index.html" title="Switch to the interactive homepage">INTERACTIVE VIEW</a>
+    </div>
   </div>
 </header>
 
@@ -535,7 +531,7 @@
     <aside class="portrait-col">
       <img src="assets/photo.jpg" alt="Haoyang Wu">
       <div class="contact-icons">
-        <a href="mailto:hw719@cam.ac.uk" title="Email" aria-label="Email" rel="noopener noreferrer">
+        <a href="mailto:haoyangwu19@126.com" title="Email" aria-label="Email" rel="noopener noreferrer">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
         </a>
         <a href="https://github.com/wyatt4y" target="_blank" title="GitHub" aria-label="GitHub" rel="noopener noreferrer">
@@ -551,18 +547,17 @@
       <h1>Haoyang Wu<span class="sc">吴昊阳</span></h1>
 
       <p>
-        I am Haoyang Wu. I have completed my studies for an
-        <a href="https://www.mlmi.eng.cam.ac.uk/" target="_blank" rel="noopener noreferrer">MPhil in Machine Learning and Machine Intelligence</a>
-        at the Department of Engineering
-        (<a href="https://www.eng.cam.ac.uk/" target="_blank" rel="noopener noreferrer">CUED</a>),
-        University of Cambridge, under the supervision of
-        <a href="https://www.jjdudley.com/" target="_blank" rel="noopener noreferrer">John Dudley</a>, with graduation expected in February 2027.
-        I will formally join as a full-time Research Assistant in November 2026 with the Situated Reality Lab
-        (<a href="https://www.situated-reality.org/" target="_blank" rel="noopener noreferrer">SiR@HKU</a>), led by
-        <a href="https://www.xiang-li.phd/" target="_blank" rel="noopener noreferrer">Xiang Li</a>,
-        in the Department of Data and Systems Engineering
-        (<a href="https://www.dase.hku.hk/" target="_blank" rel="noopener noreferrer">DASE</a>)
-        at The University of Hong Kong.
+        I am a Research Assistant at The University of Hong Kong (HKU), where I work with
+        <a href="https://www.xiang-li.phd/" target="_blank" rel="noopener">Xiang Li</a> in the
+        <a href="https://www.situated-reality.org/" target="_blank" rel="noopener">Situated Reality Lab</a>,
+        part of the <a href="https://www.dase.hku.hk/" target="_blank" rel="noopener">Department of Data and Systems Engineering</a>.
+      </p>
+
+      <p>
+        At the University of Cambridge, I studied
+        <a href="https://www.mlmi.eng.cam.ac.uk/" target="_blank" rel="noopener">Machine Learning and Machine Intelligence</a>
+        on the MPhil programme in the <a href="https://www.eng.cam.ac.uk/" target="_blank" rel="noopener">Department of Engineering</a>,
+        under the supervision of <a href="https://www.jjdudley.com/" target="_blank" rel="noopener">John Dudley</a>.
       </p>
 
       <p>
@@ -574,13 +569,14 @@
 
       <p>
         My academic background spans mathematics, computer science, the Internet of Things,
-        and machine learning.
+        and machine learning.<br>
+        You can also visit <a href="./motion/index.html">my interactive homepage</a>.
       </p>
 
       <p class="looking">
         <strong>I am currently seeking PhD opportunities starting in fall 2027.</strong>
         If you are recruiting PhD students, or know of any relevant opportunities, please feel
-        free to <a href="mailto:hw719@cam.ac.uk" rel="noopener noreferrer">reach out</a>.
+        free to <a href="mailto:haoyangwu19@126.com" rel="noopener noreferrer">reach out</a>.
       </p>
     </div>
   </section>
@@ -613,7 +609,7 @@
     <h2>Education</h2>
 
     <div class="entry">
-      <div class="entry-date">2025 — Present</div>
+      <div class="entry-date">2025 — 2027</div>
       <div>
         <div class="entry-role">MPhil in Machine Learning and Machine Intelligence</div>
         <div class="entry-org">
@@ -716,7 +712,7 @@
   </section></main>
 
 <footer>
-  © 2026 Haoyang Wu &nbsp;·&nbsp; Cambridge, UK
+  © 2026 Haoyang Wu &nbsp;·&nbsp; Hong Kong
 </footer>
 
 <script>
@@ -821,7 +817,7 @@
     if (!text) return;
 
     if (userTurns() >= MAX_USER_TURNS) {
-      addMessage('system-msg', `Conversation limit reached (${MAX_USER_TURNS} messages). Email hw719@cam.ac.uk to carry on.`);
+      addMessage('system-msg', `Conversation limit reached (${MAX_USER_TURNS} messages). Email haoyangwu19@126.com to carry on.`);
       lockInput('Conversation limit reached');
       return;
     }
@@ -907,7 +903,7 @@
       if (streamError) addMessage('system-msg', streamError);
 
       if (userTurns() >= MAX_USER_TURNS) {
-        addMessage('system-msg', `That's the ${MAX_USER_TURNS}-message limit for one conversation. Email hw719@cam.ac.uk if you'd like to carry on.`);
+        addMessage('system-msg', `That's the ${MAX_USER_TURNS}-message limit for one conversation. Email haoyangwu19@126.com if you'd like to carry on.`);
         lockInput('Conversation limit reached');
       }
     } catch (err) {
@@ -930,8 +926,8 @@
         const host = new URL(CHAT_API_URL).host;
         const zh = (navigator.language || '').toLowerCase().startsWith('zh');
         addMessage('system-msg', zh
-          ? `无法连接 ${host}，部分网络无法访问该服务。可以直接发邮件到 hw719@cam.ac.uk。`
-          : `Could not reach ${host}. Some networks block it. Email hw719@cam.ac.uk instead.`);
+          ? `无法连接 ${host}，部分网络无法访问该服务。可以直接发邮件到 haoyangwu19@126.com。`
+          : `Could not reach ${host}. Some networks block it. Email haoyangwu19@126.com instead.`);
         conversationHistory.pop();
       }
     } finally {

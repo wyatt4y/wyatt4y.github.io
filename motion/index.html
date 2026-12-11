@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F8F5">
+<title>Haoyang Wu · 吴昊阳</title>
+<link rel="preload" as="image" href="portfolio-assets/portrait.webp">
+<link rel="preload" as="image" href="portfolio-assets/reveal.webp">
+<link rel="stylesheet" href="portfolio-assets/portfolio.css">
+<link rel="stylesheet" href="portfolio-assets/hero.css">
+<link rel="stylesheet" href="portfolio-assets/experience.css">
+<script defer src="portfolio-assets/portfolio.js"></script>
+<script defer src="portfolio-assets/contours.js"></script>
+<script defer src="portfolio-assets/hero.js"></script>
+<script defer src="portfolio-assets/liquid.js"></script>
+<script defer src="portfolio-assets/experience.js"></script>
+<link rel="stylesheet" href="portfolio-assets/life.css">
+<script defer src="portfolio-assets/life.js"></script>
+<script defer src="portfolio-assets/line-reveal.js"></script>
+</head>
+<body>
+<div id="terrain" aria-hidden="true"><svg class="contours" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg></div>
+<header class="mast">
+  <a class="wordmark" href="#home" aria-label="Haoyang Wu, back to start"><span>Haoyang Wu</span><span lang="zh-CN">吴昊阳</span></a>
+  <div class="actions"><a class="project-link" href="../index.html" aria-label="Academic homepage">Academic <span aria-hidden="true">↗</span></a>
+  <button id="menuButton" class="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></div>
+  <nav id="menu" hidden aria-label="Sections">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#journey">Experience</a><a href="#petmaster">Selected projects</a><a href="#life">Life</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<section id="home" class="portrait-story stop" aria-label="Introduction and research interests">
+  <div class="portrait-stage">
+    <h1 class="sr-only">Haoyang Wu 吴昊阳</h1>
+    <div class="research-marquees" aria-label="Research keywords">
+      <div class="keyword-row"><div class="keyword-track"><div class="keyword-set">
+        <span>HCI</span><span>Human–AI Interaction</span><span>XR</span><span>Spatial Intelligence</span><span>LLMs</span><span>Wearable Computing</span><span>VR</span><span>Generative AI</span><span>VLA</span><span>Adaptive Interfaces</span>
+      </div></div></div>
+      <div class="keyword-row"><div class="keyword-track"><div class="keyword-set">
+        <span>Multimodal AI</span><span>AI</span><span>Context-Aware Computing</span><span>IoT</span><span>Human Augmentation</span><span>VLMs</span><span>Spatial Computing</span><span>MR</span><span>Agentic AI</span>
+      </div></div></div>
+    </div>
+    <figure class="travelling-photo">
+      <button class="portrait-plane" id="portrait" aria-label="Preview Haoyang wearing Apple Vision Pro">
+        <img class="base" src="portfolio-assets/portrait.webp" width="1096" height="1003" alt="Haoyang Wu facing the camera in a charcoal jacket">
+        <img class="portrait-blue" src="portfolio-assets/portrait-blue.webp" width="1096" height="1003" alt="" aria-hidden="true">
+        <span class="portrait-effects" aria-hidden="true">
+          <img class="wire-permanent" src="portfolio-assets/wireframe.webp" alt="">
+          <img class="visor-auto" src="portfolio-assets/reveal.webp" alt="">
+          <img class="reveal" src="portfolio-assets/reveal.webp" alt="">
+          <img class="wire-glint" src="portfolio-assets/wireframe.webp" alt="">
+        </span>
+      </button>
+    </figure>
+    <div class="hero-note"><span class="micro">Research assistant</span><a href="https://www.situated-reality.org/">Situated Reality Lab ↗</a><span>The University of Hong Kong</span></div>
+    <a class="down" href="#about" aria-label="Scroll to about">Scroll <span>↓</span></a>
+    <div class="story-caption"><h2>About me</h2>
+      <p>Research Assistant at the <a href="https://www.situated-reality.org/">Situated Reality Lab</a>, The University of Hong Kong.</p>
+    </div>
+  </div>
+  <div id="about" class="about-stop stop" aria-label="About Haoyang"></div>
+</section>
+<section id="research" class="screen research stop" aria-labelledby="researchHeading">
+  <h2 class="micro" id="researchHeading">Research interests</h2>
+  <p>My research lies at the intersection of <em>Human-Computer Interaction</em> and <em>Artificial Intelligence</em>, with a particular focus on <em>Extended Reality</em>.</p>
+  <p class="research-sub">I study how intelligent systems can understand people and situations to enable adaptive, context-aware interaction in everyday settings.</p>
+</section>
+<section id="journey" class="experience" aria-labelledby="journeyHeading">
+  <div class="experience-stage">
+    <h2 id="journeyHeading">Experience</h2>
+    <div class="experience-window">
+      <div class="experience-track">
+        <article id="suzhou" class="experience-entry">
+          <p class="experience-place">Suzhou <span>2019–2021</span></p>
+          <img width="780" height="359" src="portfolio-assets/experience-photos/suzhou.jpg" alt="Xi’an Jiaotong-Liverpool University campus in Suzhou">
+          <h3>Xi’an Jiaotong-Liverpool University</h3>
+          <p>Information and Computing Science</p>
+        </article>
+        <article id="liverpool" class="experience-entry">
+          <p class="experience-place">Liverpool <span>2021–2023</span></p>
+          <img width="480" height="360" src="portfolio-assets/experience-photos/liverpool.jpg" alt="University of Liverpool campus">
+          <h3>University of Liverpool</h3>
+          <p>Computer Science</p>
+        </article>
+        <article id="london" class="experience-entry">
+          <p class="experience-place">London <span>2023–2024</span></p>
+          <img width="2172" height="1445" src="portfolio-assets/experience-photos/london.jpg" alt="University College London campus">
+          <h3>University College London</h3>
+          <p>Internet of Things</p>
+        </article>
+        <article id="cambridge" class="experience-entry">
+          <p class="experience-place">Cambridge <span>2025–2027</span></p>
+          <img width="1024" height="768" src="portfolio-assets/experience-photos/cambridge.jpg" alt="University of Cambridge by the River Cam">
+          <h3>University of Cambridge</h3>
+          <p>Machine Learning and Machine Intelligence</p>
+        </article>
+        <article id="hong-kong" class="experience-entry">
+          <p class="experience-place">Hong Kong <span>2026–present</span></p>
+          <img width="4032" height="2268" src="portfolio-assets/experience-photos/hong-kong.jpg" alt="The University of Hong Kong campus">
+          <h3>The University of Hong Kong</h3>
+          <p>Human Computer Interaction</p>
+        </article>
+      </div>
+    </div>
+    <nav class="experience-years" aria-label="Experience timeline">
+      <a href="#suzhou">Suzhou</a><a href="#liverpool">Liverpool</a><a href="#london">London</a><a href="#cambridge">Cambridge</a><a href="#hong-kong">Hong Kong</a>
+    </nav>
+  </div>
+</section>
+<section class="scrolly" id="projects" aria-labelledby="projectsHeading">
+  <div class="stage projects-stage">
+    <div class="section-line"><h2 id="projectsHeading">Selected <i>projects</i></h2><span class="micro" id="projectCount">01 / 03</span></div>
+    <div class="project-layout"><div class="stack" id="stack"></div>
+      <div class="project-right"><div class="project-text" id="projectText"></div><nav class="project-nav" id="projectNav" aria-label="Select project"></nav></div>
+    </div>
+  </div>
+  <div class="stops" id="projectStops"></div>
+</section>
+<section id="life" class="screen life stop" aria-labelledby="lifeHeading">
+  <h2 id="lifeHeading">Life</h2>
+  <div class="life-fan">
+    <figure class="life-frame" data-file="p1.webp" data-alt="Flashing a peace sign while seated indoors" aria-hidden="true"></figure>
+    <figure class="life-frame" data-file="p2.webp" data-alt="Blowing a bubble outdoors" aria-hidden="true"></figure>
+    <figure class="life-frame" data-file="p3-wide.webp" data-alt="Standing among trees beside turquoise water" aria-hidden="true"></figure>
+    <figure class="life-frame" data-file="p4.webp" data-alt="In academic dress in a wood-panelled room" aria-hidden="true"></figure>
+    <figure class="life-frame" data-file="p5.webp" data-alt="Portrait above the city lights at night" aria-hidden="true"></figure>
+    <figure class="life-frame" data-file="p6-portrait.webp" data-alt="Wearing a flower crown at an outdoor table" aria-hidden="true"></figure>
+    <figure class="life-frame" data-file="p7.webp" data-alt="Pointing towards the mountains under a blue sky" aria-hidden="true"></figure>
+  </div>
+  <div class="life-social">
+    <p>Follow Haoyang on social media</p>
+    <nav aria-label="Social media">
+      <a href="https://www.linkedin.com/in/haoyangwu4y">LINKEDIN</a>
+      <a href="https://github.com/wyatt4y">GITHUB</a>
+      <a href="https://www.instagram.com/wyattwu11" aria-label="Haoyang Wu on Instagram">INSTAGRAM</a>
+    </nav>
+  </div>
+</section>
+<section id="contact" class="screen contact stop" aria-labelledby="contactHeading">
+  <div class="contact-grid"><h2 id="contactHeading">Haoyang Wu<span lang="zh-CN">吴昊阳</span></h2>
+    <div class="contact-links">
+      <p class="phd-note"><strong>I am currently seeking PhD opportunities starting in fall 2027.</strong> If you are recruiting PhD students, or know of any relevant opportunities, please feel free to reach out.</p>
+      <a href="mailto:whyhci@hku.hk">whyhci@hku.hk ↗</a><a href="https://haoyangwu.com/">haoyangwu.com ↗</a></div>
+  </div>
+  <div class="ribbon" role="group" aria-label="Universities, departments and laboratories">
+    <div class="belt" id="logoBelt"><div class="ribbon-unit">
+      <img src="portfolio-assets/logos/xjtlu-transparent.png" alt="Xi’an Jiaotong-Liverpool University">
+      <img src="portfolio-assets/logos/liverpool.svg" alt="University of Liverpool">
+      <img src="portfolio-assets/logos/ucl.png" alt="University College London">
+      <img src="portfolio-assets/logos/ucl-msd.jpg" alt="UCL Multi-Sensory Devices">
+      <img src="portfolio-assets/logos/cambridge.png" alt="University of Cambridge">
+      <img src="portfolio-assets/logos/cambridge-engineering.png" alt="University of Cambridge Department of Engineering">
+      <img src="portfolio-assets/logos/wolfson.png" alt="Wolfson College Cambridge">
+      <img src="portfolio-assets/deck/hku-logo.png" alt="The University of Hong Kong">
+      <img src="portfolio-assets/logos/hku-dase.png" alt="Department of Data and Systems Engineering, HKU">
+      <img src="portfolio-assets/deck/sir-logo.png" alt="Situated Reality Lab">
+    </div></div>
+  </div>
+  <footer class="credit"><p>@ 2026 Haoyang Wu · Hong Kong · Inspired by <a href="https://landonorris.com/">Lando Norris</a></p></footer>
+</section>
+</main>
+</body></html>

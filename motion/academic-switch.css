@@ -1,0 +1,46 @@
+/* Keep the edition switch visible while the academic navigation scrolls on small screens. */
+.topbar-inner nav {
+  min-width: 0;
+  margin-inline-start: auto;
+}
+.topbar-actions {
+  display: flex;
+  gap: var(--nav-gap);
+  flex: none;
+  align-self: center;
+}
+.topbar-actions a {
+  padding: .32rem .55rem;
+  border-radius: 4px;
+  background: var(--link);
+  color: #fff;
+  font: 600 .78rem/1.4 var(--sans);
+  letter-spacing: .04em;
+  text-align: center;
+  white-space: nowrap;
+}
+.topbar-actions .motion-link {
+  background: #81d8d0;
+  color: #172725;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topbar-actions .motion-link {
+    background-image: linear-gradient(135deg, transparent 40%, #ffffff38 46%, #ffffffad 50%, transparent 56%);
+    background-size: 300% 300%;
+    animation: glass-sweep 5s ease-in-out infinite;
+  }
+  @keyframes glass-sweep {
+    0% { background-position: 100% 100%; }
+    28%, 100% { background-position: 0% 0%; }
+  }
+}
+.topbar-actions a:hover,
+.topbar-actions a:focus-visible {
+  text-decoration: underline;
+}
+@media (max-width: 420px) {
+  .topbar-actions a {
+    font-size: .72rem;
+    padding-inline: .35rem;
+  }
+}
